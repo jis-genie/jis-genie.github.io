@@ -4,39 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#2f4fa2">
+<meta name="theme-color" content="#0b1a75">
 <title>JIS GENIE</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-48.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JIS GENIE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #f5f7fb; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
-            justify-content: center; background: #fff; font: 600 18px system-ui, sans-serif; color: #2f4fa2;
-            transition: opacity .4s; z-index: 2; }
-  #splash img { width: 200px; height: auto; margin-bottom: 12px; }
-  #splash a { margin-top: 28px; font: 400 13px system-ui, sans-serif; color: #888; }
+  /* One JIS Look (picks 40 + 48, built 07-Nov-26): navy loading screen with the GENIE logo, green progress line,
+     JIS "Sign in again" card. Colours: JIS navy #0b1a75, JIS green #218d20, amber for attention (no red). */
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b1a75; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f4f6fb; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: #0b1a75; font: 600 17px Poppins, system-ui, sans-serif; color: #fff; transition: opacity .4s; z-index: 2; }
+  #splash .tile { background: #fff; border-radius: 28px; padding: 14px 18px; animation: jlp 1.8s ease-in-out infinite; }
+  #splash .tile img { display: block; width: 170px; height: auto; }
+  #splash .bar { width: 180px; height: 4px; margin-top: 26px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+  #splash .bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: #218d20; animation: jlb 1.3s ease-in-out infinite; }
+  #splash .txt { margin-top: 14px; font-weight: 400; font-size: 14px; opacity: .85; }
+  #splash a { margin-top: 26px; font: 400 13px Poppins, system-ui, sans-serif; color: #fff; opacity: .75; }
+  @keyframes jlp { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  @keyframes jlb { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
   #out { position: fixed; top: 6px; right: 6px; z-index: 3; width: 30px; height: 30px; border-radius: 15px;
-         display: flex; align-items: center; justify-content: center; background: rgba(47,79,162,.55);
-         color: #fff; font: 600 16px system-ui, sans-serif; text-decoration: none; transition: opacity .8s; }
+         display: flex; align-items: center; justify-content: center; background: rgba(11,26,117,.6);
+         color: #fff; font: 600 16px Poppins, system-ui, sans-serif; text-decoration: none; transition: opacity .8s; }
   #out.dim { opacity: .12; }
   #out.gone { opacity: 0; pointer-events: none; }
-  #again { position: fixed; left: 16px; right: 16px; bottom: 28px; z-index: 4; display: none; padding: 16px; border-radius: 14px;
-           background: #2f4fa2; color: #fff; text-align: center; font: 600 17px system-ui, sans-serif; text-decoration: none;
-           box-shadow: 0 6px 18px rgba(0,0,0,.18); }
-  #again small { display: block; margin-top: 6px; font: 400 13px system-ui, sans-serif; opacity: .85; }
+  #again { position: fixed; left: 16px; right: 16px; bottom: 28px; z-index: 4; display: none; padding: 18px 16px 16px; border-radius: 16px;
+           background: #fff; border-top: 6px solid #0b1a75; color: #0b1a75; text-align: center; text-decoration: none;
+           font: 600 17px Poppins, system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+  #again .btn { display: block; margin: 12px auto 0; padding: 12px; border-radius: 10px; background: #0b1a75; color: #fff; font-size: 16px; }
+  #again small { display: block; margin-top: 8px; font: 400 13px Poppins, system-ui, sans-serif; color: #8a5a00; }
 </style>
 </head>
 <body>
 <div id="splash">
-  <img src="icon-512.png" alt="JIS GENIE">
+  <div class="tile"><img src="logo.png" alt="JIS GENIE"></div>
+  <div class="bar"><i></i></div>
+  <div class="txt">Opening GENIE...</div>
   <a id="direct" href="#" target="_blank" rel="noopener" style="visibility:hidden">Not loading? Open GENIE directly to sign in</a>
 </div>
 <a id="out" href="#" target="_blank" rel="noopener" title="Open GENIE directly (if this page shows a Google error)">&#8599;</a>
-<a id="again" href="#" target="_blank" rel="noopener">Sign in again<small>Google asked for a fresh sign-in. Tap, then come back here - GENIE reloads by itself.</small></a>
+<a id="again" href="#" target="_blank" rel="noopener">Please sign in again<small>Google needs a fresh sign-in. Tap the button, then come back here - GENIE opens by itself.</small><span class="btn">Sign in again</span></a>
 <iframe id="genie" title="JIS GENIE"
   allow="microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen"></iframe>
 <script>
