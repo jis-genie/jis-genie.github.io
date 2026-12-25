@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1a75">
+<title>JIS GENIE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-48.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JIS GENIE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* One JIS Look (picks 40 + 48, built 07-Nov-26): navy loading screen with the GENIE logo, green progress line,
+     JIS "Sign in again" card. Colours: JIS navy #0b1a75, JIS green #218d20, amber for attention (no red). */
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b1a75; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f4f6fb; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: #0b1a75; font: 600 17px Poppins, system-ui, sans-serif; color: #fff; transition: opacity .4s; z-index: 2; }
+  #splash .tile { background: #fff; border-radius: 28px; padding: 14px 18px; animation: jlp 1.8s ease-in-out infinite; }
+  #splash .tile img { display: block; width: 170px; height: auto; }
+  #splash .bar { width: 180px; height: 4px; margin-top: 26px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+  #splash .bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: #218d20; animation: jlb 1.3s ease-in-out infinite; }
+  #splash .txt { margin-top: 14px; font-weight: 400; font-size: 14px; opacity: .85; }
+  #splash a { margin-top: 26px; font: 400 13px Poppins, system-ui, sans-serif; color: #fff; opacity: .75; }
+  @keyframes jlp { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  @keyframes jlb { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+  #out { position: fixed; top: 6px; right: 6px; z-index: 3; width: 30px; height: 30px; border-radius: 15px;
+         display: flex; align-items: center; justify-content: center; background: rgba(11,26,117,.6);
+         color: #fff; font: 600 16px Poppins, system-ui, sans-serif; text-decoration: none; transition: opacity .8s; }
+  #out.dim { opacity: .12; }
+  #out.gone { opacity: 0; pointer-events: none; }
+  #again { position: fixed; left: 16px; right: 16px; bottom: 28px; z-index: 4; display: none; padding: 18px 16px 16px; border-radius: 16px;
+           background: #fff; border-top: 6px solid #0b1a75; color: #0b1a75; text-align: center; text-decoration: none;
+           font: 600 17px Poppins, system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+  #again .btn { display: block; margin: 12px auto 0; padding: 12px; border-radius: 10px; background: #0b1a75; color: #fff; font-size: 16px; }
+  #again small { display: block; margin-top: 8px; font: 400 13px Poppins, system-ui, sans-serif; color: #8a5a00; }
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="tile"><img src="../logo.png" alt="JIS GENIE"></div>
+  <div class="bar"><i></i></div>
+  <div class="txt">Opening GENIE...</div>
+  <a id="direct" href="#" target="_blank" rel="noopener" style="visibility:hidden">Not loading? Open GENIE directly to sign in</a>
+</div>
+<a id="out" href="#" target="_blank" rel="noopener" title="Open GENIE directly (if this page shows a Google error)">&#8599;</a>
+<a id="again" href="#" target="_blank" rel="noopener">Please sign in again<small>Google needs a fresh sign-in. Tap the button, then come back here - GENIE opens by itself.</small><span class="btn">Sign in again</span></a>
+<iframe id="genie" title="JIS GENIE"
+  allow="microphone; camera; clipboard-read; clipboard-write; autoplay; fullscreen"></iframe>
+<script>
+  // Second MOBILE GENIE web app (LI book). It runs as the signed-in person + an email check inside GENIE,
+  // so this address alone gives nobody access.
+  var GENIE = 'https://script.google.com/macros/s/AKfycbxMjFti2xVHV-OVB3fkMl8dB4Z97cGAntPx9ZDlWd_LBAZl3kRNQMjcbOfg9YenEMOLgA/exec?job=genie';
+  var f = document.getElementById('genie'), s = document.getElementById('splash'), d = document.getElementById('direct');
+  d.href = GENIE; document.getElementById('out').href = GENIE;
+  var o = document.getElementById('out'), ready = false;
+  var a = document.getElementById('again'), tries = 0, chk = null; a.href = GENIE;
+  /* 19-Oct-26: when Google's sign-in inside this frame has expired, the frame shows "401. That's an error".
+     GENIE never says "ready" then. So: one quiet retry; if it still is not ready, a big "Sign in again" button
+     (opens GENIE on its own page, which renews the sign-in); coming back to the app reloads GENIE by itself. */
+  function load() { ready = false; f.src = GENIE + (tries ? '&r=' + Date.now() : ''); tries++; clearTimeout(chk);
+    chk = setTimeout(function () { if (ready) return; if (tries < 2) { load(); return; } a.style.display = 'block'; o.className = ''; }, 9000); }
+  f.addEventListener('load', function () { s.style.opacity = 0; setTimeout(function () { s.style.display = 'none'; }, 400);
+    setTimeout(function () { if (!ready) o.className = 'dim'; }, 6000); });
+  // GENIE (GenieCore b8, 08-Oct-2026) says "ready" once its page is up - the fallback buttons are then not needed
+  window.addEventListener('message', function (e) { if (e && e.data && e.data.jisGenie === 'ready') { ready = true; clearTimeout(chk); o.className = 'gone'; a.style.display = 'none'; } });
+  function back() { if (document.visibilityState === 'visible' && !ready && a.style.display === 'block') { a.style.display = 'none'; tries = 1; load(); } }
+  document.addEventListener('visibilitychange', back); window.addEventListener('focus', back);
+  setTimeout(function () { d.style.visibility = 'visible'; }, 8000); // only shows if GENIE has not loaded by then
+  load();
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+</script>
+</body>
+</html>

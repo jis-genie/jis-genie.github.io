@@ -1,0 +1,38 @@
+{
+  "id": "/m2/",
+  "name": "JIS GENIE",
+  "short_name": "JIS GENIE",
+  "description": "JIS GENIE - You Wish, I Grant",
+  "start_url": "/m2/",
+  "scope": "/m2/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1a75",
+  "theme_color": "#0b1a75",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
